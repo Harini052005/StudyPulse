@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Outfit', 'Inter', sans-serif;
+  }
+}
+
+/* Reusable Common Tailwind Theme Component Classes */
+@layer components {
+  /* Glassmorphic Main Cards */
+  .card-glass {
+    @apply rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl p-6 shadow-sm hover:shadow-md transition-all duration-300;
+  }
+
+  /* Inner Card / Item Container */
+  .card-inner {
+    @apply rounded-xl border border-slate-200 dark:border-slate-800/80 bg-slate-50 dark:bg-slate-800/40 p-4 transition-all;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-md shadow-indigo-500/20 transition-all cursor-pointer;
+  }
+
+  .btn-accent {
+    @apply flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white shadow-md shadow-purple-500/20 transition-all cursor-pointer;
+  }
+
+  .btn-secondary {
+    @apply flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer;
+  }
+
+  /* Form Elements */
+  .form-input {
+    @apply w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors;
+  }
+
+  .form-label {
+    @apply block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5;
+  }
+
+  /* Modal Containers */
+  .modal-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm transition-opacity;
+  }
+
+  .modal-card {
+    @apply w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-2xl text-slate-900 dark:text-white;
+  }
+
+  /* Common Status Badges */
+  .badge-critical {
+    @apply px-2 py-0.5 rounded-full text-[10px] font-bold border uppercase tracking-wider bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20;
+  }
+
+  .badge-warning {
+    @apply px-2 py-0.5 rounded-full text-[10px] font-bold border uppercase tracking-wider bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20;
+  }
+
+  .badge-success {
+    @apply px-2 py-0.5 rounded-full text-[10px] font-bold border uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20;
+  }
+
+  .badge-info {
+    @apply px-2 py-0.5 rounded-full text-[10px] font-bold border uppercase tracking-wider bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20;
+  }
+}
